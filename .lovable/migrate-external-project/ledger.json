@@ -67,7 +67,7 @@
       "source": "src/assets/music-artwork/*.asset.json and src/data/baked-artwork.json",
       "outcome": "migrate",
       "status": "incomplete",
-      "next_action": "7,904 of 10,899 artwork pointers (73%) still reference the source project's asset store and return 404; only the 2,995 pointers re-registered under this project resolve. The raw image bytes were never copied into the repository, so the missing covers cannot be recovered locally and must be re-fetched from the external CDN or re-uploaded. Until then the app falls back to external CDN covers or a placeholder icon."
+      "next_action": "All 7,597 Melody Market mappings now use verified absolute WebP URLs; every one returned HTTP 200 with image/webp. The manifest retains all 17,216 source keys. A complete follow-up check found 287 remaining broken local pointers, leaving 16,929 working protected images (56.1% of the 30,198 external artwork URLs). Those 287 images still need re-fetching or re-uploading; until then the app falls back to external CDN covers or a placeholder icon."
     }
   ]
 }
