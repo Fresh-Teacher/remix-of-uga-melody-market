@@ -1,0 +1,66 @@
+{
+  "source": {
+    "provider": "github",
+    "repository": "https://github.com/Fresh-Teacher/remix-of-uga-melody-market-38",
+    "application": "Binyanyanyanya",
+    "stack": "TanStack Start, React 19, Tailwind CSS 4"
+  },
+  "capabilities": [
+    {
+      "capability": "Application code, 17 content routes, shared player, search, downloads, and bundled assets",
+      "source": "src/ and public/",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Copy source files without repository metadata or generated route tree, then build and test."
+    },
+    {
+      "capability": "Bundled music catalogue records and artist data",
+      "source": "public/data/music-catalog/ and src/data/",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Copy all JSON records and verify representative catalogue reads."
+    },
+    {
+      "capability": "Database schema and external database records",
+      "source": "Repository inspection",
+      "outcome": "not_detected",
+      "status": "complete",
+      "next_action": "None; the application reads bundled static JSON rather than an external database."
+    },
+    {
+      "capability": "Authentication, user identities, roles, and private user records",
+      "source": "Repository inspection",
+      "outcome": "not_detected",
+      "status": "complete",
+      "next_action": "None; no account or authorization capability exists in the source."
+    },
+    {
+      "capability": "External audio, artwork, and download providers",
+      "source": "Howwe, Djerycom, and Fresh Teacher media URLs in catalogue data",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Verify representative artwork, audio playback, and download destinations."
+    },
+    {
+      "capability": "Public robots.txt and sitemap.xml endpoints",
+      "source": "src/routes/robots[.]txt.ts and src/routes/sitemap[.]xml.ts",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Verify both endpoints in the running preview."
+    },
+    {
+      "capability": "Payments, email, analytics, scheduled jobs, webhooks, and secrets",
+      "source": "Repository inspection",
+      "outcome": "not_detected",
+      "status": "complete",
+      "next_action": "None."
+    },
+    {
+      "capability": "Build, routing, interaction, and representative media verification",
+      "source": "Migrated application",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Run source tests and browser checks after copying."
+    }
+  ]
+}
