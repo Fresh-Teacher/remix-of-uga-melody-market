@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "batch4",
-  "status": "running",
+  "status": "complete",
   "batch_sizes": [
     1500,
     1500,
@@ -6501,7 +6501,7 @@
     "https://www.djerycom.ug/uploads/songcover/thumb200/howwebiz_f1e23d0bcd08fc3365d9ef124f42b4a4_1468277621_cover.jpg",
     "https://www.djerycom.ug/uploads/songcover/thumb200/howwebiz_fff76aaf6c562b9e7d7f3effcf800741_1469650158_cover.jpg"
   ],
-  "next": 300,
+  "next": 6490,
   "failures": {
     "https://cdn.howwe.ug/_arts_/_180_/howwe_1589750416.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1589750416.webp",
     "https://cdn.howwe.ug/_arts_/_180_/howwe_1590624246.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1590624246.webp",
@@ -6509,6 +6509,7 @@
     "https://cdn.howwe.ug/_arts_/_180_/howwe_1607410117.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1607410117.webp",
     "https://cdn.howwe.ug/_arts_/_180_/howwe_1619481827.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1619481827.webp",
     "https://cdn.howwe.ug/_arts_/_180_/howwe_king-idiman_1571898540.jpg": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_king-idiman_1571898540.jpg",
-    "https://cdn.howwe.ug/_sng_cvrs_/_180_/no_cover_1573897929.png": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_sng_cvrs_/_180_/no_cover_1573897929.png"
+    "https://cdn.howwe.ug/_sng_cvrs_/_180_/no_cover_1573897929.png": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_sng_cvrs_/_180_/no_cover_1573897929.png",
+    "https://cdn.howwe.ug/_sng_cvrs_/nva-uganda-1785940655.webp": "cannot identify image file <_io.BytesIO object at 0x76ec7764e890>"
   }
 }
