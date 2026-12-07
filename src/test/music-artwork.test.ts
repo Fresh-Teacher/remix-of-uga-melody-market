@@ -9,8 +9,8 @@ describe('Baked artwork resolution', () => {
     expect(resolveArtwork(radio)).toMatch(/^(https:\/\/[a-z0-9-]+\.lovable\.app)?\/__l5e\/assets-v1\//);
     expect(resolveArtwork(radio)).not.toBe(radio);
   });
-  it('resolves all 17,216 saved images to local or sister-site immutable assets', () => {
-    expect(Object.keys(manifest)).toHaveLength(17216);
+  it('resolves all 23,709 saved images to local or sister-site immutable assets', () => {
+    expect(Object.keys(manifest)).toHaveLength(23709);
     for (const source of Object.keys(manifest)) expect(resolveArtwork(source)).toMatch(/^(https:\/\/[a-z0-9-]+\.lovable\.app)?\/__l5e\/assets-v1\//);
   });
   it('uses sister-site copies directly and falls back to the original host', () => {

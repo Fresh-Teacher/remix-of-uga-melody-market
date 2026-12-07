@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "batch3",
-  "status": "running",
+  "status": "complete",
   "batch_sizes": [
     1500,
     5000
@@ -6508,12 +6508,14 @@
     "https://cdn.howwe.ug/_sng_cvrs_/howwebiz_1627524520.webp",
     "https://cdn.howwe.ug/_sng_cvrs_/howwebiz_1627524581.webp"
   ],
-  "next": 425,
+  "next": 6500,
   "failures": {
     "https://cdn.howwe.ug/_arts_/_180_/howwe_1589750416.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1589750416.webp",
     "https://cdn.howwe.ug/_arts_/_180_/howwe_1590624246.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1590624246.webp",
     "https://cdn.howwe.ug/_arts_/_180_/howwe_1605775763.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1605775763.webp",
     "https://cdn.howwe.ug/_arts_/_180_/howwe_1607410117.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1607410117.webp",
-    "https://cdn.howwe.ug/_arts_/_180_/howwe_1619481827.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1619481827.webp"
+    "https://cdn.howwe.ug/_arts_/_180_/howwe_1619481827.webp": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_1619481827.webp",
+    "https://cdn.howwe.ug/_arts_/_180_/howwe_king-idiman_1571898540.jpg": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_arts_/_180_/howwe_king-idiman_1571898540.jpg",
+    "https://cdn.howwe.ug/_sng_cvrs_/_180_/no_cover_1573897929.png": "404 Client Error: Not Found for url: https://cdn.howwe.ug/_sng_cvrs_/_180_/no_cover_1573897929.png"
   }
 }
