@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { URL as NodeURL } from 'node:url';
 import manifest from '@/data/baked-artwork.json';
 import batch2 from '../../scripts/music-artwork-batch2-report.json';
 import { artworkFallback, resolveArtwork } from '@/lib/music/artwork';
@@ -6,25 +8,29 @@ import { artworkFallback, resolveArtwork } from '@/lib/music/artwork';
 describe('Baked artwork resolution', () => {
   const radio = 'https://raw.githubusercontent.com/Fresh-Teacher/Fresh-Teacher-s-Radio/main/logo.png';
   it('protects Fresh Teacher artwork with a saved asset, not the original host', () => {
-    expect(resolveArtwork(radio)).toMatch(/^(https:\/\/[a-z0-9-]+\.lovable\.app)?\/__l5e\/assets-v1\//);
+    expect(resolveArtwork(radio)).toMatch(/^\/assets\/artwork\/[a-f0-9]+\.webp$/);
     expect(resolveArtwork(radio)).not.toBe(radio);
   });
-  it('resolves all 30,191 saved images to local or sister-site immutable assets', () => {
+  it('includes all 30,191 covers as real repository files without hosted dependencies', () => {
     expect(Object.keys(manifest)).toHaveLength(30191);
-    for (const source of Object.keys(manifest)) expect(resolveArtwork(source)).toMatch(/^(https:\/\/[a-z0-9-]+\.lovable\.app)?\/__l5e\/assets-v1\//);
+    for (const source of Object.keys(manifest)) {
+      const saved = resolveArtwork(source);
+      expect(saved).toMatch(/^\/assets\/artwork\/[a-f0-9]+\.webp$/);
+      const bytes = readFileSync(new NodeURL(`../../public${saved}`, import.meta.url));
+      expect(bytes.toString('ascii', 0, 4)).toBe('RIFF');
+      expect(bytes.toString('ascii', 8, 12)).toBe('WEBP');
+    }
   });
-  it('uses sister-site copies directly and falls back to the original host', () => {
+  it('uses the local copy and falls back to the original host', () => {
     const src = 'https://cdn.howwe.ug/_arts_/_180_/howwe_1626989678.webp';
     const saved = resolveArtwork(src);
-    expect(saved).toMatch(/^https:\/\/uga-tune-trove\.lovable\.app\/__l5e\//);
+    expect(saved).toMatch(/^\/assets\/artwork\/[a-f0-9]+\.webp$/);
     expect(artworkFallback(src, saved)).toBe(src);
   });
-  it('links all 7,597 verified Melody Market copies without dropping existing mappings', () => {
-    const links = Object.values(manifest).filter((value) => value.startsWith('https://uga-melody-market.lovable.app/__l5e/assets-v1/'));
-    expect(links).toHaveLength(7597);
+  it('keeps a formerly sister-site cover local without dropping its mapping', () => {
     const src = 'https://cdn.howwe.ug/_arts_/_180_/146-okoch_1678035401.webp';
     const saved = resolveArtwork(src);
-    expect(saved).toMatch(/^https:\/\/uga-melody-market\.lovable\.app\/__l5e\//);
+    expect(saved).toBe('/assets/artwork/e8bf8a36f9feaf48a76ab376.webp');
     expect(artworkFallback(src, saved)).toBe(src);
   });
   it('protects all 250 Batch 2 images including 125 from each provider', () => {
@@ -33,7 +39,7 @@ describe('Baked artwork resolution', () => {
     expect(batch2.sourceHosts['www.djerycom.ug']).toBe(125);
     for (const row of batch2.results) {
       expect(row.status).toBe('baked');
-      expect(resolveArtwork(row.url)).toMatch(/^(https:\/\/[a-z0-9-]+\.lovable\.app)?\/__l5e\/assets-v1\//);
+      expect(resolveArtwork(row.url)).toMatch(/^\/assets\/artwork\/[a-f0-9]+\.webp$/);
     }
   });
   it('leaves unbaked artwork and placeholders unchanged', () => {

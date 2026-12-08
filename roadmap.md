@@ -13,4 +13,5 @@
 - [x] Bake the next 1,500 unbaked catalogue images with resumable checkpoints: 1,494 succeeded and 6 source images failed.
 - [x] Automatically continue `batch3` with the queued 5,000 images: 4,999 succeeded and 1 failed. The queue completed all 6,500 slots without expanding its target.
 - [x] Bake the final 6,490 images in batches of 1,500: 6,482 succeeded, 8 source images are missing upstream. 30,191 of 30,199 catalogue images now have saved copies.
-- [ ] Restore the remaining 287 bundled cover images whose local pointers return 404. Broken or unbaked images still fall back to the original provider or placeholder.
+- [x] Restore the remaining 287 broken cover pointers using the recovered images in the verified export.
+- [ ] Store all 30,191 WebP covers in `public/assets/artwork/`, replace hosted references with local paths, verify files and preview, and save the assets with the source repository.

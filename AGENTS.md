@@ -32,4 +32,4 @@ use the editor.
 ## Architecture
 
 - Keep the music catalogue as bundled static JSON under `public/data/music-catalog/` and `src/data/`; the source app has no database or authentication, and its external media providers remain the source for audio, artwork, and downloads.
-- Map original artwork URLs to local asset pointers or absolute sister-site WebP URLs in `src/data/baked-artwork.json`; preserving the original keys lets the resolver fall back to the provider when a protected copy fails.
+- Store real WebP cover binaries under `public/assets/artwork/` and map original URLs to `/assets/artwork/` paths in `src/data/baked-artwork.json`; static public files keep source downloads self-contained without bundling thousands of images, while original keys preserve provider fallback.
